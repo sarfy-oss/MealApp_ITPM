@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap');
+
+.planning-page-wrap {
+  font-family: 'Public Sans', sans-serif;
+  background: radial-gradient(circle at 12% 8%, #f2f8fd 0%, #e6f1f9 38%, #dbeaf4 100%);
+  border: 1px solid #c9dbe8;
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.planning-title {
+  color: #34445a;
+  font-weight: 800;
+}
+
+.planning-card,
+.planning-item-card {
+  border: 1px solid #c6d8e6;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 14px 28px rgba(30, 62, 99, 0.1);
+}
+
+.planning-card-header {
+  background: linear-gradient(90deg, #de7a20 0%, #ef8f3b 100%);
+  color: #fff7ee;
+  border-bottom: none;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+.planning-card-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.planning-input {
+  border-radius: 10px;
+  border: 1px solid #cfdcf0;
+}
+
+.planning-input:focus {
+  border-color: #6c8fc7;
+  box-shadow: 0 0 0 0.2rem rgba(66, 112, 186, 0.2);
+}
+
+.planning-primary-btn {
+  background: linear-gradient(120deg, #2b6fd4 0%, #1f5ebd 100%);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 700;
+  padding: 11px;
+}
+
+.planning-primary-btn:hover {
+  background: linear-gradient(120deg, #255fb3 0%, #194f9d 100%);
+}
+
+.planning-danger-btn {
+  border: 1px solid #d45863;
+  color: #c12f3d;
+  background: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.planning-danger-btn:hover {
+  background: #fff2f4;
+  color: #a72633;
+}
+
+[data-theme='dark'] .planning-page-wrap {
+  background: radial-gradient(circle at 12% 8%, #1b2a3f 0%, #142237 34%, #101a2c 100%);
+  border-color: #30496d;
+}
+
+[data-theme='dark'] .planning-title {
+  color: #e8f0ff;
+}
+
+[data-theme='dark'] .planning-card,
+[data-theme='dark'] .planning-item-card {
+  background: #111d31;
+  border-color: #30486a;
+}
+
+[data-theme='dark'] .planning-input {
+  background: #192744;
+  border-color: #3b5487;
+  color: #edf3ff;
+}
+
+[data-theme='dark'] .planning-input:focus {
+  background: #1b2d4d;
+  color: #fff;
+}
+
+[data-theme='dark'] .planning-danger-btn {
+  border-color: #b66477;
+  color: #f3a2b2;
+  background: #1f1824;
+}
+
+[data-theme='dark'] .planning-danger-btn:hover {
+  background: #2b2130;
+}

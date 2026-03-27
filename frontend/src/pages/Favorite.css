@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap');
+
+.favorite-page-wrap {
+  font-family: 'Public Sans', sans-serif;
+  background: radial-gradient(circle at 12% 8%, #f2f8fd 0%, #e6f1f9 38%, #dbeaf4 100%);
+  border: 1px solid #c9dbe8;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.favorite-title {
+  color: #2a3c58;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.favorite-empty {
+  background: #ffffff;
+  border: 1px solid #d4dfed;
+  border-radius: 12px;
+  padding: 22px;
+  color: #5a6e8f;
+  font-weight: 600;
+}
+
+.favorite-card {
+  border: 1px solid #d8e0ee;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.favorite-price {
+  color: #123e87;
+  font-size: 1.05rem;
+}
+
+.favorite-btn-primary {
+  background: linear-gradient(135deg, #df7a1f, #3556b0);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+}
+
+.favorite-btn-secondary {
+  background: #fff;
+  border: 1px solid #ced7ea;
+  color: #1f3368;
+  font-weight: 700;
+}
+
+.favorite-remove-btn {
+  background: #fff2f4;
+  border: 1px solid #e6b3bb;
+  color: #9f2a39;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .favorite-page-wrap {
+  background: radial-gradient(circle at 12% 8%, #1b2a3f 0%, #142237 34%, #101a2c 100%);
+  border-color: #273453;
+}
+
+[data-theme='dark'] .favorite-title {
+  color: #ecf4ff;
+}
+
+[data-theme='dark'] .favorite-empty,
+[data-theme='dark'] .favorite-card {
+  background: #111b32;
+  border-color: #2a3b63;
+  color: #d5e2fa;
+}
+
+[data-theme='dark'] .favorite-price {
+  color: #ffd67a;
+}
+
+[data-theme='dark'] .favorite-btn-secondary {
+  background: #192542;
+  border-color: #324878;
+  color: #edf3ff;
+}
+
+[data-theme='dark'] .favorite-remove-btn {
+  background: #2a1a24;
+  border-color: #703749;
+  color: #f5a7b5;
+}
