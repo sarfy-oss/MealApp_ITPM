@@ -71,7 +71,7 @@ const MealList = () => {
   };
 
   return (
-    <div className="container mt-4 meal-page-wrap">
+    <div className="container-fluid py-4 px-4 meal-page-wrap">
       <section className="recipe-header-shell mb-4">
         <div className="recipe-top-strip">
           <div className="recipe-mini-links">
@@ -195,7 +195,7 @@ const MealList = () => {
                 <div className="card-body">
                   <h5 className="card-title">{meal.name}</h5>
                   <p className="card-text meal-description">{meal.description}</p>
-                  <p className="card-text meal-price"><strong>${meal.price}</strong></p>
+                  <p className="card-text meal-price"><strong>LKR {meal.price}</strong></p>
                   <div className="d-flex gap-2 mt-3">
                     <Link to={`/meals/${meal._id}`} className="btn meal-btn-secondary flex-grow-1">View Details</Link>
                     <button onClick={() => handleOrderClick(meal._id)} className="btn meal-btn-primary flex-grow-1">Order</button>

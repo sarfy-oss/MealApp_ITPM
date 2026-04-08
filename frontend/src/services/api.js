@@ -25,7 +25,11 @@ export const api = {
   login: (userData) => axiosInstance.post('/users/login', userData),
   getProfile: () => axiosInstance.get('/users/profile'),
   updateProfile: (userData) => axiosInstance.put('/users/profile', userData),
-  uploadProfilePhoto: (formData) => axiosInstance.put('/users/profile/photo', formData),
+  uploadProfilePhoto: (formData) => axiosInstance.put('/users/profile/photo', formData, {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  }),
   deleteUser: () => axiosInstance.delete('/users/profile'),
 
   // Admin User Management APIs
@@ -49,14 +53,18 @@ export const api = {
   createMealPlan: (planData) => axiosInstance.post('/mealplans', planData),
   updateMealPlan: (id, planData) => axiosInstance.put(`/mealplans/${id}`, planData),
   deleteMealPlan: (id) => axiosInstance.delete(`/mealplans/${id}`),
+  getAllMealPlans: () => axiosInstance.get('/mealplans/admin/all'),
 
   // Order APIs
   getOrders: () => axiosInstance.get('/orders'),
   createOrder: (orderData) => axiosInstance.post('/orders', orderData),
   updateOrder: (id, orderData) => axiosInstance.put(`/orders/${id}`, orderData),
   cancelOrder: (id) => axiosInstance.delete(`/orders/${id}`),
+  getAllOrders: () => axiosInstance.get('/orders/admin/all'),
 
   // Payment APIs
   processPayment: (paymentData) => axiosInstance.post('/payments', paymentData),
   getPayments: () => axiosInstance.get('/payments'),
+  updatePaymentStatus: (id, payload) => axiosInstance.put(`/payments/${id}/status`, payload),
+  getAllPayments: () => axiosInstance.get('/payments/admin/all'),
 };

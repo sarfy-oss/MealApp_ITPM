@@ -13,6 +13,13 @@
   font-weight: 800;
 }
 
+.planning-subtitle {
+  color: #4a5f7c;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .planning-card,
 .planning-item-card {
   border: 1px solid #c6d8e6;
@@ -58,6 +65,43 @@
   background: linear-gradient(120deg, #255fb3 0%, #194f9d 100%);
 }
 
+.planning-secondary-btn {
+  border: 1px solid #7f90a9;
+  color: #324560;
+  border-radius: 10px;
+  font-weight: 600;
+  background: #f4f8fc;
+}
+
+.planning-secondary-btn:hover {
+  background: #e7f0f9;
+}
+
+.planning-success-btn {
+  background: linear-gradient(120deg, #2f9e61 0%, #23804d 100%);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.planning-success-btn:hover {
+  background: linear-gradient(120deg, #278552 0%, #1f6e42 100%);
+}
+
+.planning-edit-btn {
+  border: 1px solid #4269a7;
+  color: #2d528c;
+  border-radius: 8px;
+  font-weight: 700;
+  background: #f0f6ff;
+}
+
+.planning-edit-btn:hover {
+  background: #e2eeff;
+}
+
 .planning-danger-btn {
   border: 1px solid #d45863;
   color: #c12f3d;
@@ -69,6 +113,95 @@
 .planning-danger-btn:hover {
   background: #fff2f4;
   color: #a72633;
+}
+
+.planning-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.planning-toolbar-select {
+  width: 130px;
+}
+
+.planning-toolbar-date {
+  width: 180px;
+}
+
+.planning-day-title {
+  color: #345077;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.planning-status {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.planning-status-planned {
+  color: #215fba;
+  background: #eaf2ff;
+}
+
+.planning-status-confirmed {
+  color: #177a4b;
+  background: #dff5ea;
+}
+
+.planning-status-cancelled {
+  color: #9e2c36;
+  background: #ffe8eb;
+}
+
+.planning-checkbox {
+  margin-top: 5px;
+}
+
+.planning-meals-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.planning-meal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e6edf5;
+}
+
+.planning-meal-row:last-child {
+  border-bottom: none;
+}
+
+.planning-price {
+  color: #244a84;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .planning-page-wrap {
+    padding: 18px;
+  }
+
+  .planning-toolbar-date,
+  .planning-toolbar-select {
+    width: 100%;
+  }
+
+  .planning-success-btn {
+    width: 100%;
+  }
 }
 
 [data-theme='dark'] .planning-page-wrap {
@@ -105,4 +238,40 @@
 
 [data-theme='dark'] .planning-danger-btn:hover {
   background: #2b2130;
+}
+
+[data-theme='dark'] .planning-subtitle {
+  color: #b7c6de;
+}
+
+[data-theme='dark'] .planning-secondary-btn {
+  border-color: #53688a;
+  color: #d5e2f8;
+  background: #1b2940;
+}
+
+[data-theme='dark'] .planning-secondary-btn:hover {
+  background: #20314f;
+}
+
+[data-theme='dark'] .planning-edit-btn {
+  border-color: #5a7fb7;
+  color: #cae0ff;
+  background: #192c4d;
+}
+
+[data-theme='dark'] .planning-edit-btn:hover {
+  background: #1e345a;
+}
+
+[data-theme='dark'] .planning-day-title {
+  color: #d8e6ff;
+}
+
+[data-theme='dark'] .planning-meal-row {
+  border-bottom-color: #2c4369;
+}
+
+[data-theme='dark'] .planning-price {
+  color: #8cb6ff;
 }

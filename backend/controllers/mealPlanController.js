@@ -12,12 +12,13 @@ const getMealPlans = async (req, res) => {
 // @route   POST /api/mealplans
 // @access  Private
 const createMealPlan = async (req, res) => {
-  const { mealId, date } = req.body;
+  const { mealId, date, mealTime } = req.body;
 
   const mealPlan = new MealPlan({
     userId: req.user._id,
     mealId,
     date,
+    mealTime: mealTime || 'lunch',
   });
 
   const createdMealPlan = await mealPlan.save();
@@ -28,13 +29,26 @@ const createMealPlan = async (req, res) => {
 // @route   PUT /api/mealplans/:id
 // @access  Private
 const updateMealPlan = async (req, res) => {
-  const { mealId, date } = req.body;
+  const { mealId, date, mealTime, status } = req.body;
 
   const mealPlan = await MealPlan.findById(req.params.id);
 
   if (mealPlan && mealPlan.userId.toString() === req.user._id.toString()) {
-    mealPlan.mealId = mealId;
-    mealPlan.date = date;
+    if (mealId) {
+      mealPlan.mealId = mealId;
+    }
+
+    if (date) {
+      mealPlan.date = date;
+    }
+
+    if (mealTime) {
+      mealPlan.mealTime = mealTime;
+    }
+
+    if (status) {
+      mealPlan.status = status;
+    }
 
     const updatedMealPlan = await mealPlan.save();
     res.json(updatedMealPlan);
@@ -57,9 +71,24 @@ const deleteMealPlan = async (req, res) => {
   }
 };
 
+// @desc    Get all meal plans (Admin only)
+// @route   GET /api/mealplans/admin/all
+// @access  Private/Admin
+const getAllMealPlans = async (req, res) => {
+  try {
+    const mealPlans = await MealPlan.find()
+      .populate('mealId')
+      .populate('userId', 'name email');
+    res.json(mealPlans);
+  } catch (error) {
+    res.status(500).json({ message: 'Error fetching meal plans' });
+  }
+};
+
 module.exports = {
   getMealPlans,
   createMealPlan,
   updateMealPlan,
   deleteMealPlan,
+  getAllMealPlans,
 };

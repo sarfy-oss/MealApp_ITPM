@@ -65,7 +65,7 @@ const Favorite = () => {
                 <div className="card-body">
                   <h5 className="card-title">{meal.name}</h5>
                   <p className="card-text">{meal.description}</p>
-                  <p className="favorite-price"><strong>${meal.price}</strong></p>
+                  <p className="favorite-price"><strong>LKR {meal.price}</strong></p>
                   <div className="d-flex gap-2 mt-3">
                     <Link to={`/meals/${meal._id}`} className="btn favorite-btn-secondary flex-grow-1">View</Link>
                     <button onClick={() => navigate('/order', { state: { mealId: meal._id } })} className="btn favorite-btn-primary flex-grow-1">Order</button>

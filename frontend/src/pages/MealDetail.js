@@ -45,7 +45,7 @@ const MealDetail = () => {
           <h1>{meal.name}</h1>
           <p className="lead">{meal.description}</p>
           <p><strong>Category:</strong> {meal.category}</p>
-          <p><strong>Price:</strong> ${meal.price}</p>
+          <p><strong>Price:</strong> LKR {meal.price}</p>
         </div>
       </div>
     </div>

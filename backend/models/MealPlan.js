@@ -15,6 +15,16 @@ const mealPlanSchema = new mongoose.Schema({
     type: Date,
     required: true,
   },
+  mealTime: {
+    type: String,
+    enum: ['breakfast', 'lunch', 'dinner'],
+    default: 'lunch',
+  },
+  status: {
+    type: String,
+    enum: ['planned', 'confirmed', 'cancelled'],
+    default: 'planned',
+  },
 }, {
   timestamps: true,
 });

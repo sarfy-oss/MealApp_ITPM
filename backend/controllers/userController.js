@@ -1,5 +1,20 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const path = require('path');
+
+const toUploadsRelativePath = (rawPath) => {
+  if (!rawPath) return '';
+
+  const normalized = String(rawPath).replace(/\\/g, '/');
+  const uploadsIndex = normalized.toLowerCase().lastIndexOf('/uploads/');
+
+  if (uploadsIndex !== -1) {
+    return normalized.substring(uploadsIndex + 1);
+  }
+
+  const fileName = path.basename(normalized);
+  return fileName ? `uploads/${fileName}` : '';
+};
 
 // Generate JWT
 const generateToken = (id) => {
@@ -67,12 +82,19 @@ const getUserProfile = async (req, res) => {
   const user = await User.findById(req.user._id);
 
   if (user) {
+    const normalizedPhotoPath = toUploadsRelativePath(user.profilePhoto);
+
+    if (normalizedPhotoPath && normalizedPhotoPath !== user.profilePhoto) {
+      user.profilePhoto = normalizedPhotoPath;
+      await user.save();
+    }
+
     res.json({
       _id: user._id,
       name: user.name,
       email: user.email,
       role: user.role,
-      profilePhoto: user.profilePhoto,
+      profilePhoto: normalizedPhotoPath,
     });
   } else {
     res.status(404).json({ message: 'User not found' });
@@ -113,9 +135,14 @@ const uploadProfilePhoto = async (req, res) => {
   const user = await User.findById(req.user._id);
 
   if (user) {
-    user.profilePhoto = req.file.path;
+    const normalizedPath = toUploadsRelativePath(req.file.path || `uploads/${req.file.filename}`);
+    user.profilePhoto = normalizedPath;
     await user.save();
-    res.json({ message: 'Profile photo uploaded successfully' });
+    res.json({
+      message: 'Profile photo uploaded successfully',
+      profilePhoto: normalizedPath,
+      profilePhotoUrl: `http://localhost:5000/${normalizedPath.replace(/^\/+/, '')}`,
+    });
   } else {
     res.status(404).json({ message: 'User not found' });
   }

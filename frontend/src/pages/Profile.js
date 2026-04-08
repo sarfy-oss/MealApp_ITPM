@@ -2,6 +2,28 @@ import React, { useState, useEffect, useContext } from 'react';
 import AuthContext from '../context/AuthContext';
 import { api } from '../services/api';
 
+const getProfilePhotoUrl = (photoPath) => {
+  if (!photoPath) return '';
+
+  let normalizedPath = String(photoPath).replace(/\\/g, '/');
+  if (normalizedPath.startsWith('data:image/') || normalizedPath.startsWith('http://') || normalizedPath.startsWith('https://')) {
+    return normalizedPath;
+  }
+
+  const uploadsIndex = normalizedPath.toLowerCase().lastIndexOf('/uploads/');
+  if (uploadsIndex !== -1) {
+    normalizedPath = normalizedPath.substring(uploadsIndex + 1);
+  } else {
+    normalizedPath = normalizedPath.replace(/^\/+/, '');
+    normalizedPath = normalizedPath.replace(/^backend\//i, '');
+    if (!normalizedPath.toLowerCase().startsWith('uploads/')) {
+      normalizedPath = `uploads/${normalizedPath.split('/').pop()}`;
+    }
+  }
+
+  return `http://localhost:5000/${normalizedPath}`;
+};
+
 const Profile = () => {
   const { user } = useContext(AuthContext);
   const [name, setName] = useState('');
@@ -18,9 +40,7 @@ const Profile = () => {
         setName(data.name);
         setEmail(data.email);
         setProfilePhoto(data.profilePhoto);
-        if (data.profilePhoto) {
-          setPhotoPreview(`http://localhost:5000/${data.profilePhoto}`);
-        }
+        setPhotoPreview(getProfilePhotoUrl(data.profilePhoto));
       } catch (error) {
         console.error('Failed to fetch profile');
       }
@@ -69,15 +89,19 @@ const Profile = () => {
     const file = e.target.files[0];
     const formData = new FormData();
     formData.append('profilePhoto', file);
+    const localPreviewUrl = URL.createObjectURL(file);
+    setPhotoPreview(localPreviewUrl);
     
     try {
       const { data } = await api.uploadProfilePhoto(formData);
-      setProfilePhoto(data.profilePhoto);
-      if (data.profilePhoto) {
-        setPhotoPreview(`http://localhost:5000/${data.profilePhoto}`);
+      const photoPath = data.profilePhoto || data.profilePhotoUrl;
+      setProfilePhoto(data.profilePhoto || '');
+      if (photoPath) {
+        setPhotoPreview(getProfilePhotoUrl(photoPath));
       }
       alert('Photo uploaded successfully');
     } catch (error) {
+      setPhotoPreview(localPreviewUrl);
       alert('Upload failed');
     }
   };
@@ -109,7 +133,7 @@ const Profile = () => {
               <h2 className="text-center">Profile</h2>
             </div>
             <div className="card-body">
-              {photoPreview && (
+              {photoPreview ? (
                 <div className="text-center mb-4">
                   <img
                     src={photoPreview}
@@ -122,6 +146,24 @@ const Profile = () => {
                       border: '3px solid #007bff'
                     }}
                   />
+                </div>
+              ) : (
+                <div className="text-center mb-4 text-muted">
+                  <div
+                    style={{
+                      width: '150px',
+                      height: '150px',
+                      borderRadius: '50%',
+                      margin: '0 auto',
+                      border: '2px dashed #6c7ea6',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 600,
+                    }}
+                  >
+                    No photo
+                  </div>
                 </div>
               )}
               <form onSubmit={handleUpdate}>
@@ -184,7 +226,7 @@ const Profile = () => {
                   <div className="card-body">
                     <h5 className="card-title">{meal.name}</h5>
                     <p className="card-text">{meal.description}</p>
-                    <p className="card-text"><strong>${meal.price}</strong></p>
+                    <p className="card-text"><strong>LKR {meal.price}</strong></p>
                     <button
                       onClick={() => removeFavorite(meal._id)}
                       className="btn btn-danger w-100"

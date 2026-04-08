@@ -48,10 +48,23 @@ const AdminDashboard = () => {
   const [editingMeal, setEditingMeal] = useState(null);
   const [showCreateMealForm, setShowCreateMealForm] = useState(false);
 
+  // Meal Plans Admin State
+  const [mealPlans, setMealPlans] = useState([]);
+  const [selectedMealPlan, setSelectedMealPlan] = useState(null);
+
+  // Orders Admin State
+  const [allOrders, setAllOrders] = useState([]);
+
+  // Payments Admin State
+  const [allPayments, setAllPayments] = useState([]);
+
   useEffect(() => {
     if (user && user.role === 'admin') {
       fetchUsers();
       fetchMeals();
+      fetchAllMealPlans();
+      fetchAllOrders();
+      fetchAllPayments();
     }
   }, [user]);
 
@@ -260,6 +273,77 @@ const AdminDashboard = () => {
     }
   };
 
+  // ========== MEAL PLAN ADMIN FUNCTIONS ==========
+
+  const fetchAllMealPlans = async () => {
+    try {
+      const { data } = await api.getAllMealPlans();
+      setMealPlans(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error('Failed to fetch meal plans:', error);
+      setMealPlans([]);
+      showAlert('Failed to fetch meal plans', 'error');
+    }
+  };
+
+  const handleDeleteMealPlan = async (mealPlanId) => {
+    if (window.confirm('Are you sure you want to delete this meal plan?')) {
+      try {
+        await api.deleteMealPlan(mealPlanId);
+        showAlert('Meal plan deleted successfully', 'success');
+        fetchAllMealPlans();
+      } catch (error) {
+        showAlert('Failed to delete meal plan', 'error');
+      }
+    }
+  };
+
+  // ========== ORDERS ADMIN FUNCTIONS ==========
+
+  const fetchAllOrders = async () => {
+    try {
+      const { data } = await api.getAllOrders();
+      setAllOrders(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error('Failed to fetch orders:', error);
+      setAllOrders([]);
+      showAlert('Failed to fetch orders', 'error');
+    }
+  };
+
+  const handleUpdateOrderStatus = async (orderId, newStatus) => {
+    try {
+      await api.updateOrder(orderId, { status: newStatus });
+      showAlert('Order status updated successfully', 'success');
+      fetchAllOrders();
+    } catch (error) {
+      showAlert('Failed to update order status', 'error');
+    }
+  };
+
+  // ========== PAYMENTS ADMIN FUNCTIONS ==========
+
+  const fetchAllPayments = async () => {
+    try {
+      const { data } = await api.getAllPayments();
+      setAllPayments(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error('Failed to fetch payments:', error);
+      setAllPayments([]);
+      showAlert('Failed to fetch payments', 'error');
+    }
+  };
+
+  const handleUpdatePaymentStatus = async (paymentId, newStatus) => {
+    try {
+      await api.updatePaymentStatus(paymentId, { paymentStatus: newStatus });
+      showAlert('Payment status updated successfully', 'success');
+      fetchAllPayments();
+    } catch (error) {
+      showAlert('Failed to update payment status', 'error');
+    }
+  }
+
   // ========== UTILITY FUNCTIONS ==========
 
   const showAlert = (message, type) => {
@@ -324,6 +408,24 @@ const AdminDashboard = () => {
               onClick={() => setActiveTab('meals')}
             >
               🍽️ Meals Management
+            </button>
+            <button
+              className={`admin-tab-btn ${activeTab === 'mealplans' ? 'active' : ''}`}
+              onClick={() => setActiveTab('mealplans')}
+            >
+              📅 Meal Plans
+            </button>
+            <button
+              className={`admin-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
+              onClick={() => setActiveTab('orders')}
+            >
+              🛒 Orders
+            </button>
+            <button
+              className={`admin-tab-btn ${activeTab === 'payments' ? 'active' : ''}`}
+              onClick={() => setActiveTab('payments')}
+            >
+              💳 Payments
             </button>
           </div>
         </div>
@@ -604,7 +706,7 @@ const AdminDashboard = () => {
                       <div className="meal-card-content">
                         <h4>{meal.name}</h4>
                         <p className="meal-category">{meal.category}</p>
-                        <p className="meal-price">${meal.price}</p>
+                        <p className="meal-price">LKR {meal.price}</p>
                         <p className="meal-description">{meal.description}</p>
                       </div>
                       <div className="meal-card-actions">
@@ -628,6 +730,185 @@ const AdminDashboard = () => {
                     No meals available
                   </div>
                 )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Meal Plans Tab */}
+        {activeTab === 'mealplans' && (
+          <div className="admin-tab-content">
+            <div className="admin-form-section">
+              <h3>📅 All Meal Plans</h3>
+              <div className="admin-table-wrapper">
+                <table className="admin-users-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Meal</th>
+                      <th>Date</th>
+                      <th>Meal Time</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Array.isArray(mealPlans) && mealPlans.length > 0 ? (
+                      mealPlans.map((plan) => (
+                        <tr key={plan._id}>
+                          <td>{plan.userId?.name || 'N/A'}</td>
+                          <td>{plan.mealId?.name || 'N/A'}</td>
+                          <td>{new Date(plan.date).toLocaleDateString()}</td>
+                          <td className="capitalize">{plan.mealTime}</td>
+                          <td>
+                            <span className="badge badge-info">{plan.status || 'pending'}</span>
+                          </td>
+                          <td className="action-buttons">
+                            <button
+                              className="admin-action-btn delete-btn"
+                              onClick={() => handleDeleteMealPlan(plan._id)}
+                              title="Delete meal plan"
+                            >
+                              🗑️ Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan="6" className="empty-state">
+                          No meal plans found
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Orders Tab */}
+        {activeTab === 'orders' && (
+          <div className="admin-tab-content">
+            <div className="admin-form-section">
+              <h3>🛒 All Orders</h3>
+              <div className="admin-table-wrapper">
+                <table className="admin-users-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Meal</th>
+                      <th>Quantity</th>
+                      <th>Price</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Array.isArray(allOrders) && allOrders.length > 0 ? (
+                      allOrders.map((order) => (
+                        <tr key={order._id}>
+                          <td>{order.userId?.name || 'N/A'}</td>
+                          <td>{order.mealId?.name || 'N/A'}</td>
+                          <td className="text-center">{order.quantity}</td>
+                          <td>${order.mealId?.price || 0}</td>
+                          <td className="font-weight-bold">
+                            ${(order.quantity * (order.mealId?.price || 0)).toFixed(2)}
+                          </td>
+                          <td>
+                            <select
+                              value={order.status}
+                              onChange={(e) => handleUpdateOrderStatus(order._id, e.target.value)}
+                              className="status-select"
+                            >
+                              <option value="pending">Pending</option>
+                              <option value="confirmed">Confirmed</option>
+                              <option value="cancelled">Cancelled</option>
+                            </select>
+                          </td>
+                          <td className="action-buttons">
+                            <button
+                              className="admin-action-btn delete-btn"
+                              onClick={() => handleDeleteMealPlan(order._id)}
+                              title="Delete order"
+                            >
+                              🗑️ Delete
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan="7" className="empty-state">
+                          No orders found
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Payments Tab */}
+        {activeTab === 'payments' && (
+          <div className="admin-tab-content">
+            <div className="admin-form-section">
+              <h3>💳 All Payments</h3>
+              <div className="admin-table-wrapper">
+                <table className="admin-users-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Amount</th>
+                      <th>Payment Status</th>
+                      <th>Meal</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Array.isArray(allPayments) && allPayments.length > 0 ? (
+                      allPayments.map((payment) => (
+                        <tr key={payment._id}>
+                          <td>{payment.orderId?.userId?.name || 'N/A'}</td>
+                          <td className="font-weight-bold">${payment.amount?.toFixed(2) || '0.00'}</td>
+                          <td>
+                            <select
+                              value={payment.paymentStatus}
+                              onChange={(e) => handleUpdatePaymentStatus(payment._id, e.target.value)}
+                              className="status-select"
+                            >
+                              <option value="pending">Pending</option>
+                              <option value="completed">Completed</option>
+                              <option value="failed">Failed</option>
+                            </select>
+                          </td>
+                          <td>{payment.orderId?.mealId?.name || 'N/A'}</td>
+                          <td>{new Date(payment.createdAt).toLocaleDateString()}</td>
+                          <td className="action-buttons">
+                            <button
+                              className="admin-action-btn edit-btn"
+                              onClick={() => setSelectedMealPlan(payment)}
+                              title="View details"
+                            >
+                              👁️ View
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan="6" className="empty-state">
+                          No payments found
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
